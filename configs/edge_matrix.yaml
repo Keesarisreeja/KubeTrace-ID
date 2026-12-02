@@ -1,0 +1,40 @@
+# Edge/control conditions are run only after the primary final matrix is stable.
+namespace: kubetrace-lab
+pod: kubetrace-target
+container: target
+users: [kt-alice, kt-bob, kt-carol, kt-dave, kt-erin]
+command_mode: interactive
+conditions:
+  - name: noise-c2-high
+    concurrency: 2
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+    include_noise: true
+    noise_start_delay_seconds: 0.08
+  - name: direct-c2-high
+    concurrency: 2
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+    command_mode: direct
+  - name: nested-c2-high
+    concurrency: 2
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+    scenario: nested-child
+  - name: background-c2-high
+    concurrency: 2
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+    scenario: background-child
+  - name: separate-pod-c2-high
+    concurrency: 2
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+    include_control_pod: true
+    control_pod: kubetrace-control
+    control_start_delay_seconds: 0.08

@@ -1,0 +1,18 @@
+{
+  "trial_id": "single",
+  "condition": "single",
+  "concurrency": 1,
+  "overlap": "none",
+  "namespace": "kubetrace-lab",
+  "pod": "kubetrace-target",
+  "container": "target",
+  "username_prefix": "kt-",
+  "trial_started_at": "2026-10-04T09:59:59Z",
+  "trial_ended_at": "2026-10-04T10:00:04Z",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "username": "kt-alice"
+    }
+  ]
+}

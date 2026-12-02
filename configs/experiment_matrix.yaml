@@ -1,0 +1,57 @@
+# Pilot first. Freeze weights/thresholds after the pilot and before final runs.
+namespace: kubetrace-lab
+pod: kubetrace-target
+container: target
+users: [kt-alice, kt-bob, kt-carol, kt-dave, kt-erin]
+command_mode: interactive
+conditions:
+  - name: single
+    concurrency: 1
+    overlap: none
+    repetitions: 10
+    start_gap_seconds: 0.0
+  - name: c2-low
+    concurrency: 2
+    overlap: low
+    repetitions: 5
+    start_gap_seconds: 1.0
+  - name: c2-medium
+    concurrency: 2
+    overlap: medium
+    repetitions: 5
+    start_gap_seconds: 0.35
+  - name: c2-high
+    concurrency: 2
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+  - name: c3-low
+    concurrency: 3
+    overlap: low
+    repetitions: 5
+    start_gap_seconds: 0.8
+  - name: c3-medium
+    concurrency: 3
+    overlap: medium
+    repetitions: 5
+    start_gap_seconds: 0.25
+  - name: c3-high
+    concurrency: 3
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05
+  - name: c5-low
+    concurrency: 5
+    overlap: low
+    repetitions: 5
+    start_gap_seconds: 0.6
+  - name: c5-medium
+    concurrency: 5
+    overlap: medium
+    repetitions: 5
+    start_gap_seconds: 0.2
+  - name: c5-high
+    concurrency: 5
+    overlap: high
+    repetitions: 5
+    start_gap_seconds: 0.05

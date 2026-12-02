@@ -1,0 +1,22 @@
+{
+  "trial_id": "misleading",
+  "condition": "c2-high-crossed",
+  "concurrency": 2,
+  "overlap": "high",
+  "namespace": "kubetrace-lab",
+  "pod": "kubetrace-target",
+  "container": "target",
+  "username_prefix": "kt-",
+  "trial_started_at": "2026-10-04T11:59:59Z",
+  "trial_ended_at": "2026-10-04T12:00:04Z",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "username": "kt-alice"
+    },
+    {
+      "session_id": "s2",
+      "username": "kt-bob"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Frozen confirmatory attribution configuration.
+# Record the date and rationale in the decision log. Do not tune these values
+# after examining the final evaluation results.
+namespace: kubetrace-lab
+pod: kubetrace-target
+container: target
+correlation:
+  time_scale_seconds: 1.5
+  duration_scale_seconds: 1.5
+  window_grace_seconds: 0.75
+  max_open_session_seconds: 30.0
+  weights:
+    time: 0.30
+    command: 0.20
+    window: 0.15
+    metadata: 0.05
+    duration: 0.30
+  minimum_score: 0.55
+  minimum_margin: 0.12
